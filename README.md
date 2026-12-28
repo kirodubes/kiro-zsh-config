@@ -8,11 +8,25 @@ Zsh shell configuration for the Kiro Arch Linux distro.
 
 ## What it ships
 
-- `/etc/skel/.zshrc` — the Kiro zsh configuration (oh-my-zsh wiring, theme, plugins,
-  aliases). Delivered to `/etc/skel` so every new user inherits it.
+- `/usr/share/kiro/zsh/kiro-config.zsh` — the Kiro zsh configuration (aliases, functions,
+  settings). Every package update refreshes it.
+- `/etc/skel/.zshrc` — a small `.zshrc` with the oh-my-zsh theme and plugins. It loads the
+  file above and then your own `~/.zshrc-personal`. Every new user inherits it.
 
 The oh-my-zsh framework itself is optional and installed separately; the config expects
 it at `/usr/share/oh-my-zsh/` when present.
+
+## Existing accounts: copy the new file once
+
+A `~/.zshrc` from before 2026.12.28 holds the whole configuration and does not follow
+updates. Move your own lines to `~/.zshrc-personal`, then:
+
+```bash
+cp ~/.zshrc ~/.zshrc-old && cp /etc/skel/.zshrc ~/.zshrc
+```
+
+Set your oh-my-zsh theme and plugins again in the new file. From then on, new aliases and
+fixes arrive with every update.
 
 ## Install
 
